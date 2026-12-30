@@ -11,6 +11,13 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
+    - name: Giai nen ma nguon
+      run: |
+        for z in *fixed*.zip; do if [ -f "$z" ]; then unzip -oq "$z"; fi; done
+        if [ -d DynamicIslandHyperOS ]; then cp -a DynamicIslandHyperOS/. .; fi
+        ls -a
+        test -f settings.gradle || { echo "Chua co ma nguon: hay upload file zip fixed len repo"; exit 1; }
+
     - name: Set up JDK 17
       uses: actions/setup-java@v4
       with:
